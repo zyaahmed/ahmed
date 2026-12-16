@@ -223,6 +223,13 @@
     color:var(--dim);font-size:12.5px;
   }
   .foot-name{color:var(--muted);font-weight:700;letter-spacing:-.01em}
+  .foot-link{
+    color:var(--dim);text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .foot-link:hover{color:var(--muted);border-bottom-color:rgba(255,255,255,.25)}
+  .foot-link:focus-visible{outline:2px solid var(--a,#8b6bff);outline-offset:3px;border-radius:4px}
 
   @media (prefers-reduced-motion:reduce){
     .orb,.hero > *,.card{animation:none!important}
@@ -264,7 +271,7 @@
             <p>عكس الصوت وتحدي الغنا بالمقلوب</p>
             <ul class="badges"><li>نظام أندرويد</li><li>أوفلاين</li></ul>
             <div class="actions">
-              <a class="dl" href="https://github.com/zyaahmed/myapps/releases/latest/download/Balmaqloub-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Balmaqloub-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
               <span class="ver">الإصدار 1.1</span>
             </div>
           </div>
@@ -277,7 +284,7 @@
             <p>مواعيد مباريات فرقه</p>
             <ul class="badges"><li>نظام أندرويد</li><li>أونلاين</li></ul>
             <div class="actions">
-              <a class="dl" href="https://github.com/zyaahmed/myapps/releases/latest/download/Mabariyati-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Mabariyati-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
               <span class="ver">الإصدار 1.1</span>
             </div>
           </div>
@@ -290,7 +297,7 @@
             <p>استهلاك النت والواي فاي</p>
             <ul class="badges"><li>نظام أندرويد</li><li>أوفلاين</li></ul>
             <div class="actions">
-              <a class="dl" href="https://github.com/zyaahmed/myapps/releases/latest/download/netusage-1.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/netusage-1.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
               <span class="ver">الإصدار 1.2</span>
             </div>
           </div>
@@ -303,7 +310,7 @@
             <p>مواقيت الصلاة والأذكار</p>
             <ul class="badges"><li>نظام أندرويد</li><li>أونلاين</li></ul>
             <div class="actions">
-              <a class="dl" href="https://github.com/zyaahmed/myapps/releases/latest/download/AlMosaly-3.4.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/AlMosaly-3.4.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
               <span class="ver">الإصدار 3.4.1</span>
             </div>
           </div>
@@ -313,7 +320,7 @@
 
     <footer class="foot">
       <span class="foot-name">أحمد علي</span>
-      <span>تطبيقات أندرويد</span>
+      <a class="foot-link" href="updates.html">التحديثات</a>
     </footer>
   </div>
 </body>
