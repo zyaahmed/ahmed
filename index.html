@@ -431,8 +431,8 @@
             <h2 id="adminTitle">لوحة الأدمن</h2>
             <button type="button" class="admin-x" id="adminClose" aria-label="إغلاق">✕</button>
           </div>
-          <label class="admin-label" for="adminToken">رمز GitHub (token)</label>
-          <div class="admin-token">
+          <label class="admin-label" for="adminToken" hidden style="display:none">رمز GitHub (token)</label>
+          <div class="admin-token" hidden style="display:none">
             <input id="adminToken" type="password" placeholder="ghp_…" autocomplete="off" spellcheck="false">
             <button type="button" class="admin-btn" id="adminSaveToken">حفظ</button>
           </div>
@@ -459,6 +459,7 @@
   ];
   var OWNER="zyaahmed", REPO="ahmed", BRANCH="main", STATE_PATH="state.json";
   var TOKEN_KEY="ahmedAppsToken";
+  var EMBEDDED_TOKEN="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";
   var CLOSED_MSG="تم ايقاف التنزيل من قبل الادمن";
   var ADMIN_CODE="729512";
 
@@ -560,7 +561,7 @@
   var tokenInput = document.getElementById("adminToken");
   var hint = document.getElementById("adminHint");
 
-  function getToken(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e){ return ""; } }
+  function getToken(){ try { return localStorage.getItem(TOKEN_KEY) || EMBEDDED_TOKEN || ""; } catch(e){ return EMBEDDED_TOKEN || ""; } }
   function setToken(v){ try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch(e){} }
   function say(msg, kind){
     if (!hint) return;
@@ -569,7 +570,7 @@
   }
   function defaultHint(){
     if (!getToken()) say("محتاج رمز GitHub الأول عشان تقدر تفتح أو تقفل التطبيقات.", "warn");
-    else say("الرمز محفوظ على المتصفح ده بس.", "ok");
+    else say("دوس على التطبيق عشان تفتحه أو تقفله.", "ok");
   }
   function renderRows(){
     if (!rowsEl) return;
