@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070d">
+<meta name="description" content="تطبيقات أحمد علي: بالمقلوب، مباريّاتي، نت يوزدج، مسلم.">
+<title>تطبيقات أحمد علي</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{overflow-x:hidden}
+  :root{
+    --ink:#f7f6ff;
+    --muted:#a5a2bf;
+    --dim:#7e7b99;
+    --line:rgba(255,255,255,.10);
+  }
+  body{
+    background:#07070d;
+    color:var(--ink);
+    font-family:"Segoe UI",Roboto,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ambient background */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(920px 640px at 84% -10%, rgba(124,92,255,.36), transparent 62%),
+      radial-gradient(760px 560px at 2% 0%, rgba(0,196,255,.18), transparent 60%),
+      radial-gradient(860px 720px at 48% 110%, rgba(255,86,168,.16), transparent 62%);
+  }
+  .orb{position:absolute;border-radius:50%;filter:blur(44px);opacity:.55;will-change:transform}
+  .orb-1{width:42vmax;height:42vmax;top:-16vmax;right:-12vmax;
+    background:radial-gradient(closest-side,rgba(124,92,255,.6),transparent);
+    animation:drift-a 19s ease-in-out infinite alternate}
+  .orb-2{width:34vmax;height:34vmax;top:10vmax;left:-14vmax;
+    background:radial-gradient(closest-side,rgba(0,196,255,.42),transparent);
+    animation:drift-b 25s ease-in-out infinite alternate}
+  .orb-3{width:38vmax;height:38vmax;bottom:-18vmax;right:18%;
+    background:radial-gradient(closest-side,rgba(255,86,168,.34),transparent);
+    animation:drift-a 30s ease-in-out infinite alternate-reverse}
+  @keyframes drift-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-4%,6%,0) scale(1.12)}}
+  @keyframes drift-b{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(7%,-5%,0) scale(1)}}
+  .grain{position:absolute;inset:0;opacity:.3;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
+
+  .page{
+    position:relative;z-index:1;
+    width:min(940px,100%);
+    margin:0 auto;
+    padding:0 clamp(16px,5vw,40px);
+  }
+
+  /* hero */
+  .hero{
+    padding:clamp(44px,11vw,96px) 0 clamp(26px,6vw,44px);
+    text-align:center;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    margin:0 0 18px;padding:6px 14px;
+    border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.045);
+    color:var(--muted);font-size:12px;letter-spacing:.16em;
+  }
+  .kicker i{width:6px;height:6px;border-radius:50%;background:#8b6bff;
+    box-shadow:0 0 12px 2px rgba(139,107,255,.8)}
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(38px,12.5vw,74px);
+    line-height:1.06;
+    font-weight:900;
+    letter-spacing:-.02em;
+    background:linear-gradient(178deg,#ffffff 8%,#cfc4ff 52%,#6f5cff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 40px rgba(124,92,255,.4));
+  }
+  .tagline{
+    margin:0 auto;max-width:31ch;
+    color:var(--muted);
+    font-size:clamp(15px,4.2vw,18px);
+    line-height:1.9;
+  }
+  .chips{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    margin:22px 0 0;padding:0;list-style:none;
+  }
+  .chips li{
+    font-size:12.5px;color:var(--dim);
+    padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+  }
+  .hero > *{animation:up .8s cubic-bezier(.2,.75,.25,1) both}
+  .hero > :nth-child(2){animation-delay:.06s}
+  .hero > :nth-child(3){animation-delay:.14s}
+  .hero > :nth-child(4){animation-delay:.22s}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* section head */
+  .section-head{
+    display:flex;align-items:baseline;gap:10px;
+    margin:0 0 14px;padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head h2{
+    margin:0;font-size:clamp(17px,4.6vw,20px);font-weight:800;letter-spacing:-.01em;
+  }
+  .section-head .count{
+    font-size:12px;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:1px 9px;
+  }
+
+  /* cards */
+  .grid{display:grid;gap:clamp(12px,3.4vw,18px);grid-template-columns:1fr}
+  @media (min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+
+  .card{
+    position:relative;
+    overflow:hidden;
+    display:flex;gap:clamp(12px,3.4vw,16px);align-items:flex-start;
+    padding:clamp(16px,4.4vw,22px);
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 45%,rgba(255,255,255,.035));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.07),
+      inset 0 -1px 0 rgba(0,0,0,.35),
+      0 24px 46px -32px rgba(0,0,0,.95),
+      0 2px 10px rgba(0,0,0,.35);
+    transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease,border-color .3s ease;
+    animation:up .75s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 20px auto 20px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--a),transparent);
+    opacity:.9;
+  }
+  .card::after{
+    content:"";position:absolute;left:-30px;bottom:-80px;
+    width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(closest-side,var(--a),transparent 72%);
+    opacity:.14;filter:blur(28px);pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .card:nth-of-type(1){animation-delay:.10s}
+  .card:nth-of-type(2){animation-delay:.18s}
+  .card:nth-of-type(3){animation-delay:.26s}
+  .card:nth-of-type(4){animation-delay:.34s}
+  @media (hover:hover){
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:rgba(255,255,255,.2);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 34px 60px -34px var(--a),
+        0 8px 26px -16px rgba(0,0,0,.9);
+    }
+    .card:hover::after{opacity:.26}
+  }
+
+  .icon{
+    flex:0 0 auto;display:grid;place-items:center;color:#fff;
+    width:clamp(46px,11.5vw,54px);height:clamp(46px,11.5vw,54px);
+    border-radius:16px;
+    background:linear-gradient(150deg,var(--a),var(--b));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.45),
+      0 12px 24px -14px var(--a);
+  }
+  .icon svg{width:58%;height:58%;display:block}
+ .icon-img{background:none;box-shadow:0 12px 24px -18px rgba(0,0,0,.95)}
+ .icon-img img{width:100%;height:100%;display:block;border-radius:inherit}
+
+  .card h3{
+    margin:0 0 3px;
+    font-size:clamp(19px,5.1vw,22px);
+    font-weight:800;letter-spacing:-.01em;line-height:1.4;
+  }
+  .card p{
+    margin:0;color:var(--muted);
+    font-size:clamp(13px,3.6vw,14.5px);line-height:1.85;
+  }
+  .badges{
+    display:flex;flex-wrap:wrap;gap:6px;
+    margin:11px 0 0;padding:0;list-style:none;
+  }
+  .badges li{
+    font-size:11.5px;color:var(--dim);letter-spacing:.01em;
+    padding:2px 10px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);
+  }
+
+  .actions{
+    display:flex;align-items:center;flex-wrap:wrap;gap:10px;
+    margin-top:14px;
+  }
+  .dl{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 16px;border-radius:12px;
+    background:#fff;color:#0a0a12;
+    font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;
+    box-shadow:0 14px 28px -18px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.15);
+    transition:transform .2s ease,box-shadow .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dl svg{width:16px;height:16px;display:block}
+  .dl:hover{transform:translateY(-1px);box-shadow:0 18px 32px -16px var(--a)}
+  .dl:active{transform:scale(.97)}
+  .dl:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+  .ver{font-size:12px;color:var(--dim)}
+
+  /* footer */
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:clamp(34px,8vw,64px);
+    padding:20px 0 34px;
+    border-top:1px solid var(--line);
+    color:var(--dim);font-size:12.5px;
+  }
+  .foot-name{color:var(--muted);font-weight:700;letter-spacing:-.01em}
+  .foot-link{
+    color:var(--dim);text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .25s ease,border-color .25s ease;
+  }
+  .foot-link:hover{color:var(--muted);border-bottom-color:rgba(255,255,255,.25)}
+  .foot-link:focus-visible{outline:2px solid var(--a,#8b6bff);outline-offset:3px;border-radius:4px}
+
+  @media (prefers-reduced-motion:reduce){
+    .orb,.hero > *,.card{animation:none!important}
+    .card{transition:none}
+  }
+ /* search */
+ .search-wrap{margin:0 0 16px}
+ .search{
+ display:flex;align-items:center;gap:10px;
+ padding:11px 15px;border:1px solid var(--line);border-radius:16px;
+ background:rgba(255,255,255,.04);
+ transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+ }
+ .search:focus-within{
+ border-color:rgba(255,255,255,.24);
+ background:rgba(255,255,255,.06);
+ box-shadow:0 0 0 4px rgba(124,92,255,.14);
+ }
+ .search svg{width:18px;height:18px;flex:0 0 auto;color:var(--dim)}
+ .search input{
+ flex:1;min-width:0;background:none;border:0;outline:none;
+ color:var(--ink);font:inherit;font-size:15px;line-height:1.6;
+ }
+ .search input::placeholder{color:var(--dim)}
+ .search input::-webkit-search-cancel-button{filter:invert(.7)}
+ .empty-note{
+ margin:6px 2px 0;color:var(--dim);font-size:14px;text-align:center;
+ padding:26px 10px;border:1px dashed var(--line);border-radius:18px;
+ }
+
+ /* closed app */
+ .card.is-closed{opacity:.62;filter:saturate(.45)}
+ .card.is-closed .icon-img{opacity:.85}
+ .badge-closed{
+ display:inline-flex;align-items:center;gap:6px;
+ font-size:11.5px;font-weight:700;letter-spacing:.01em;
+ padding:3px 11px;border-radius:999px;
+ color:#ffa2b0;border:1px solid rgba(255,110,130,.34);
+ background:rgba(255,90,115,.13);
+ }
+ .card.is-closed .dl{
+ background:rgba(255,255,255,.10);color:#cfcbe4;
+ box-shadow:none;cursor:not-allowed;
+ }
+ .card.is-closed .dl:hover{transform:none;box-shadow:none}
+ .dl-note{
+ display:block;margin-top:10px;color:#ffa2b0;font-size:12.5px;line-height:1.7;
+ }
+ .badge-closed[hidden],.dl-note[hidden]{display:none}
+
+ /* admin */
+ .admin{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+ padding:16px;background:rgba(4,4,10,.74);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+ .admin.open{display:flex}
+ .admin-card{
+ width:min(540px,100%);max-height:86vh;overflow:auto;
+ border:1px solid rgba(255,255,255,.12);border-radius:22px;
+ background:linear-gradient(180deg,rgba(26,23,44,.99),rgba(13,12,22,.99));
+ box-shadow:0 40px 90px -40px #000,inset 0 1px 0 rgba(255,255,255,.08);
+ padding:clamp(16px,4.5vw,22px);
+ animation:up .35s cubic-bezier(.2,.75,.25,1) both;
+ }
+ .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+ .admin-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
+ .admin-x{
+ border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+ width:34px;height:34px;border-radius:11px;font-size:17px;line-height:1;cursor:pointer;
+ }
+ .admin-x:hover{color:var(--ink);border-color:rgba(255,255,255,.24)}
+ .admin-label{display:block;margin:0 0 7px;font-size:12.5px;color:var(--dim)}
+ .admin-token{display:flex;gap:8px}
+ .admin-token input{
+ flex:1;min-width:0;padding:10px 13px;border-radius:12px;
+ border:1px solid var(--line);background:rgba(255,255,255,.04);
+ color:var(--ink);font:inherit;font-size:13.5px;outline:none;
+ }
+ .admin-token input:focus{border-color:rgba(255,255,255,.26)}
+ .admin-btn{
+ padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
+ background:rgba(255,255,255,.10);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+ }
+ .admin-btn:hover{background:rgba(255,255,255,.16)}
+ .admin-hint{margin:9px 0 0;font-size:12.5px;line-height:1.8;color:var(--dim)}
+ .admin-hint.warn{color:#ffc46b}
+ .admin-hint.ok{color:#7ce2a5}
+ .admin-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+ .admin-row{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:11px 13px;border:1px solid var(--line);border-radius:14px;
+ background:rgba(255,255,255,.035);
+ }
+ .admin-row .nm{font-size:14px;font-weight:700;line-height:1.6}
+ .sw{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:7px 14px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:800;
+ cursor:pointer;border:1px solid rgba(255,255,255,.16);
+ background:rgba(255,255,255,.08);color:var(--muted);
+ transition:background .2s ease,color .2s ease,border-color .2s ease;
+ }
+ .sw[data-open="1"]{background:rgba(0,196,140,.16);border-color:rgba(0,196,140,.4);color:#7ce2a5}
+ .sw[data-open="0"]{background:rgba(255,90,115,.15);border-color:rgba(255,110,130,.38);color:#ffa2b0}
+ .sw[disabled]{opacity:.5;cursor:not-allowed}
+ .admin-foot{margin:16px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.8}
+
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <p class="kicker"><i aria-hidden="true"></i>تطبيقات أندرويد</p>
+      <h1>أحمد علي</h1>
+      <p class="tagline">ببني تطبيقات صغيرة، كل واحد بيحل حاجة في يومك.</p>
+      <ul class="chips">
+        <li>٤ تطبيقات</li>
+        <li>واجهة عربية</li>
+        <li>خفيفة على الموبايل</li>
+      </ul>
+    </header>
+
+    <main>
+      <div class="section-head">
+        <h2>التطبيقات</h2>
+        <span class="count">٤</span>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input id="appSearch" type="search" placeholder="ابحث عن تطبيق…" aria-label="ابحث عن تطبيق" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>مفيش تطبيق بالاسم ده</p>
+
+      <section class="grid">
+        <article class="card" data-app="maqloub" style="--a:#7c5cff;--b:#4aa8ff">
+          <div class="icon icon-img" aria-hidden="true"><img src="maqloub-icon.png" alt="" width="192" height="192" loading="lazy"></div>
+          <div class="body">
+            <h3>مقلوب — أوفلاين وأونلاين</h3>
+            <p>عكس الصوت وتحدي الغنا بالمقلوب</p>
+            <ul class="badges"><li>نظام أندرويد</li><li>أوفلاين</li></ul>
+            <div class="actions">
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Maqloub-3.8.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <span class="ver">الإصدار 3.8</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-app="mabariyati" style="--a:#00c48c;--b:#7ce2a5">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6 15.4 10l-1.3 4h-4.2L8.6 10z"/><path d="M12 3v4.6"/><path d="M4.3 9.4 8.6 10"/><path d="M19.7 9.4 15.4 10"/><path d="M6.8 19.3 9.9 14"/><path d="M17.2 19.3 14.1 14"/></svg></div>
+          <div class="body">
+            <h3>مباريّاتي</h3>
+            <p>مواعيد مباريات فرقه</p>
+            <ul class="badges"><li>نظام أندرويد</li><li>أونلاين</li></ul>
+            <div class="actions">
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Mabariyati-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <span class="ver">الإصدار 1.1</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-app="netusage" style="--a:#ff9f43;--b:#ffd479">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-5"/><path d="M10 20v-9"/><path d="M15 20v-13"/><path d="M20 20V5"/></svg></div>
+          <div class="body">
+            <h3>معرفة استهلاك النت</h3>
+            <p>استهلاك النت والواي فاي</p>
+            <ul class="badges"><li>نظام أندرويد</li><li>أوفلاين</li></ul>
+            <div class="actions">
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/netusage-1.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <span class="ver">الإصدار 1.2</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-app="mosaly" style="--a:#00b8a9;--b:#5ad2c8">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 20.6v-5.1a4.5 4.5 0 0 1 9 0v5.1"/><path d="M12 7.6V5.2"/><path d="M4.4 20.6V11.8"/><path d="M19.6 20.6V11.8"/><path d="M3.4 11.8h2"/><path d="M18.6 11.8h2"/><path d="M2.6 20.6h18.8"/></svg></div>
+          <div class="body">
+            <h3>مسلم</h3>
+            <p>مواقيت الصلاة والأذكار</p>
+            <ul class="badges"><li>نظام أندرويد</li><li>أونلاين</li></ul>
+            <div class="actions">
+              <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/AlMosaly-3.4.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+              <span class="ver">الإصدار 3.4.1</span>
+            </div>
+          </div>
+        </article>
+      </section>
+      <div class="admin" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle" aria-hidden="true">
+        <div class="admin-card">
+          <div class="admin-head">
+            <h2 id="adminTitle">لوحة الأدمن</h2>
+            <button type="button" class="admin-x" id="adminClose" aria-label="إغلاق">✕</button>
+          </div>
+          <label class="admin-label" for="adminToken">رمز GitHub (token)</label>
+          <div class="admin-token">
+            <input id="adminToken" type="password" placeholder="ghp_…" autocomplete="off" spellcheck="false">
+            <button type="button" class="admin-btn" id="adminSaveToken">حفظ</button>
+          </div>
+          <p class="admin-hint" id="adminHint"></p>
+          <ul class="admin-list" id="adminRows"></ul>
+          <p class="admin-foot">فتح أو قفل التنزيل بيتحفظ في الموقع نفسه، وكل الزوار بيشوفوا نفس الحالة.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span class="foot-name">أحمد علي</span>
+      <a class="foot-link" href="updates.html">التحديثات</a>
+    </footer>
+  </div>
+<script>
+(function(){
+  "use strict";
+  var APPS = [
+    {key:"maqloub",   name:"مقلوب — أوفلاين وأونلاين"},
+    {key:"mabariyati",name:"مباريّاتي"},
+    {key:"netusage",  name:"معرفة استهلاك النت"},
+    {key:"mosaly",    name:"مسلم"}
+  ];
+  var OWNER="zyaahmed", REPO="ahmed", BRANCH="main", STATE_PATH="state.json";
+  var TOKEN_KEY="ahmedAppsToken";
+  var CLOSED_MSG="تم ايقاف التنزيل من قبل الادمن";
+  var ADMIN_CODE="729512";
+
+  var state = {};
+  APPS.forEach(function(a){ state[a.key] = true; });
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-app]"));
+  var searchInput = document.getElementById("appSearch");
+  var emptyNote = document.getElementById("emptyNote");
+  var countEl = document.querySelector(".section-head .count");
+
+  function isOpen(key){ return state[key] !== false; }
+
+  /* ---------- search ---------- */
+  function norm(s){
+    return (s||"")
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ة/g,"ه")
+      .replace(/\s+/g," ").trim().toLowerCase();
+  }
+  function cardText(card){
+    var t = card.querySelector("h3");
+    var d = card.querySelector("p");
+    return norm((t?t.textContent:"") + " " + (d?d.textContent:""));
+  }
+  function applyFilter(q){
+    var nq = norm(q);
+    var shown = 0;
+    cards.forEach(function(card){
+      var hit = !nq || cardText(card).indexOf(nq) !== -1;
+      card.hidden = !hit;
+      if (hit) shown++;
+    });
+    if (emptyNote) emptyNote.hidden = shown !== 0 || !nq;
+    if (countEl) countEl.textContent = nq ? toArabic(shown) : toArabic(cards.length);
+  }
+  function toArabic(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
+  }
+
+  /* ---------- state ---------- */
+  function applyState(){
+    cards.forEach(function(card){
+      var key = card.getAttribute("data-app");
+      var open = isOpen(key);
+      var dl = card.querySelector(".dl");
+      var actions = card.querySelector(".actions");
+      var bodyEl = card.querySelector(".body");
+      if (actions && !card.querySelector(".badge-closed")) {
+        var b = document.createElement("span");
+        b.className = "badge-closed"; b.textContent = "مغلق";
+        actions.insertBefore(b, actions.firstChild);
+      }
+      if (bodyEl && !card.querySelector(".dl-note")) {
+        var nn = document.createElement("span");
+        nn.className = "dl-note"; nn.hidden = true;
+        bodyEl.appendChild(nn);
+      }
+      var note = card.querySelector(".dl-note");
+      var badge = card.querySelector(".badge-closed");
+      card.classList.toggle("is-closed", !open);
+      if (dl) {
+        dl.setAttribute("aria-disabled", open ? "false" : "true");
+        dl.setAttribute("title", open ? "" : CLOSED_MSG);
+      }
+      if (note && open) { note.hidden = true; note.textContent = ""; }
+      if (badge) badge.hidden = open;
+    });
+    renderRows();
+  }
+  function loadState(){
+    return fetch(STATE_PATH + "?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(j){
+        var apps = (j && j.apps) || {};
+        APPS.forEach(function(a){ state[a.key] = apps[a.key] !== false; });
+      })
+      .catch(function(){
+        APPS.forEach(function(a){ state[a.key] = true; });
+      })
+      .then(applyState);
+  }
+
+  /* ---------- download guard ---------- */
+  cards.forEach(function(card){
+    var dl = card.querySelector(".dl");
+    if (!dl) return;
+    dl.addEventListener("click", function(ev){
+      if (isOpen(card.getAttribute("data-app"))) return;
+      ev.preventDefault();
+      var note = card.querySelector(".dl-note");
+      if (note) { note.textContent = CLOSED_MSG; note.hidden = false; }
+    });
+  });
+
+  /* ---------- admin ---------- */
+  var admin = document.getElementById("adminPanel");
+  var rowsEl = document.getElementById("adminRows");
+  var tokenInput = document.getElementById("adminToken");
+  var hint = document.getElementById("adminHint");
+
+  function getToken(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e){ return ""; } }
+  function setToken(v){ try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch(e){} }
+  function say(msg, kind){
+    if (!hint) return;
+    hint.textContent = msg;
+    hint.className = "admin-hint" + (kind ? " " + kind : "");
+  }
+  function defaultHint(){
+    if (!getToken()) say("محتاج رمز GitHub الأول عشان تقدر تفتح أو تقفل التطبيقات.", "warn");
+    else say("الرمز محفوظ على المتصفح ده بس.", "ok");
+  }
+  function renderRows(){
+    if (!rowsEl) return;
+    var has = !!getToken();
+    rowsEl.innerHTML = "";
+    APPS.forEach(function(a){
+      var li = document.createElement("li");
+      li.className = "admin-row";
+      var nm = document.createElement("span");
+      nm.className = "nm"; nm.textContent = a.name;
+      var sw = document.createElement("button");
+      sw.type = "button";
+      sw.className = "sw";
+      sw.setAttribute("data-open", isOpen(a.key) ? "1" : "0");
+      sw.textContent = isOpen(a.key) ? "مفتوح" : "مغلق";
+      sw.disabled = !has;
+      sw.addEventListener("click", function(){ toggle(a.key, sw); });
+      li.appendChild(nm); li.appendChild(sw);
+      rowsEl.appendChild(li);
+    });
+  }
+  function toggle(key, btn){
+    if (!getToken()) { say("محتاج رمز GitHub الأول عشان تقدر تفتح أو تقفل التطبيقات.", "warn"); return; }
+    var next = !isOpen(key);
+    var prev = isOpen(key);
+    state[key] = next;
+    applyState();
+    say("جاري الحفظ…");
+    saveState().then(function(){
+      say("اتحفظ ✓ التغيير هيظهر لكل الزوار بعد دقيقة تقريبًا.", "ok");
+    }).catch(function(err){
+      state[key] = prev;
+      applyState();
+      say("مش قادر أحفظ: " + (err && err.message ? err.message : "حاول تاني"), "warn");
+    });
+  }
+  function b64(str){
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function ghHeaders(token){
+    return {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+  }
+  function saveState(){
+    var token = getToken();
+    if (!token) return Promise.reject(new Error("مفيش رمز محفوظ"));
+    var api = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + STATE_PATH;
+    var body = {version:1, updatedAt:new Date().toISOString(), apps:{}};
+    APPS.forEach(function(a){ body.apps[a.key] = isOpen(a.key); });
+    var content = b64(JSON.stringify(body, null, 2) + "\n");
+    function getSha(){
+      return fetch(api + "?ref=" + BRANCH + "&t=" + Date.now(), {headers: ghHeaders(token), cache:"no-store"})
+        .then(function(r){
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error("قراءة الملف فشلت (" + r.status + ")");
+          return r.json().then(function(j){ return j.sha; });
+        });
+    }
+    function put(sha){
+      var payload = {message:"state: " + Object.keys(body.apps).map(function(k){ return k + "=" + (body.apps[k]?"open":"closed"); }).join(", "), content: content, branch: BRANCH};
+      if (sha) payload.sha = sha;
+      return fetch(api, {method:"PUT", headers: Object.assign(ghHeaders(token), {"Content-Type":"application/json"}), body: JSON.stringify(payload)})
+        .then(function(r){
+          if (r.status === 409) return getSha().then(put);
+          if (r.status === 401 || r.status === 403) throw new Error("الرمز مرفوض أو مش عنده صلاحية (" + r.status + ")");
+          if (!r.ok) throw new Error("الحفظ فشل (" + r.status + ")");
+          return r.json();
+        });
+    }
+    return getSha().then(put).catch(function(e){
+      var m = (e && e.message) || "";
+      if (/Failed to fetch|NetworkError|load failed|fetch failed/i.test(m)) {
+        throw new Error("مش قادر أوصل لـ GitHub، اتأكد من النت وجرّب تاني");
+      }
+      throw e;
+    });
+  }
+  function openAdmin(){
+    if (!admin) return;
+    admin.classList.add("open");
+    admin.setAttribute("aria-hidden","false");
+    defaultHint();
+    renderRows();
+    if (tokenInput) tokenInput.value = getToken();
+  }
+  function closeAdmin(){
+    if (!admin) return;
+    admin.classList.remove("open");
+    admin.setAttribute("aria-hidden","true");
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", function(){
+      var v = searchInput.value.trim();
+      if (v === ADMIN_CODE) { searchInput.value = ""; applyFilter(""); openAdmin(); return; }
+      applyFilter(v);
+    });
+  }
+  if (tokenInput) {
+    tokenInput.addEventListener("change", function(){
+      setToken(tokenInput.value.trim());
+      defaultHint();
+      renderRows();
+    });
+  }
+  var saveBtn = document.getElementById("adminSaveToken");
+  if (saveBtn) saveBtn.addEventListener("click", function(){
+    if (tokenInput) setToken(tokenInput.value.trim());
+    defaultHint(); renderRows();
+    if (getToken()) say("الرمز اتحفظ على المتصفح ده بس، مش على الموقع.", "ok");
+  });
+  var closeBtn = document.getElementById("adminClose");
+  if (closeBtn) closeBtn.addEventListener("click", closeAdmin);
+  if (admin) admin.addEventListener("click", function(ev){ if (ev.target === admin) closeAdmin(); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeAdmin(); });
+
+  applyFilter("");
+  loadState();
+})();
+</script>
+</body>
+</html>
