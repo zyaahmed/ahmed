@@ -643,7 +643,13 @@
           return r.json();
         });
     }
-    return getSha().then(put);
+    return getSha().then(put).catch(function(e){
+      var m = (e && e.message) || "";
+      if (/Failed to fetch|NetworkError|load failed|fetch failed/i.test(m)) {
+        throw new Error("مش قادر أوصل لـ GitHub، اتأكد من النت وجرّب تاني");
+      }
+      throw e;
+    });
   }
   function openAdmin(){
     if (!admin) return;
