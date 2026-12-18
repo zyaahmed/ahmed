@@ -257,6 +257,15 @@
  }
  .search input::placeholder{color:var(--dim)}
  .search input::-webkit-search-cancel-button{filter:invert(.7)}
+ .admin-key{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:34px;height:34px;flex:0 0 auto;border-radius:11px;
+ border:1px solid var(--line);background:rgba(255,255,255,.05);
+ color:var(--muted);cursor:pointer;padding:0;
+ }
+ .admin-key[hidden]{display:none}
+ .admin-key:hover{color:var(--ink);border-color:rgba(255,255,255,.22)}
+ .admin-key svg{width:16px;height:16px}
  .empty-note{
  margin:6px 2px 0;color:var(--dim);font-size:14px;text-align:center;
  padding:26px 10px;border:1px dashed var(--line);border-radius:18px;
@@ -368,6 +377,7 @@
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
           <input id="appSearch" type="search" placeholder="ابحث عن تطبيق…" aria-label="ابحث عن تطبيق" autocomplete="off" spellcheck="false">
+          <button type="button" class="admin-key" id="adminKey" hidden aria-label="لوحة الأدمن" title="لوحة الأدمن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.4"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></button>
         </div>
       </div>
       <p class="empty-note" id="emptyNote" hidden>مفيش تطبيق بالاسم ده</p>
@@ -461,6 +471,8 @@
   var TOKEN_KEY="ahmedAppsToken";
   var CLOSED_MSG="تم ايقاف التنزيل من قبل الادمن";
   var ADMIN_CODE="729512";
+  var ADMIN_KEY="ahmedAdminOk";
+  var URLS = {};
 
   var state = {};
   APPS.forEach(function(a){ state[a.key] = true; });
@@ -504,7 +516,7 @@
     cards.forEach(function(card){
       var key = card.getAttribute("data-app");
       var open = isOpen(key);
-      var dl = card.querySelector(".dl");
+      var dl = card.querySelector(".dl, .dl-off");
       var actions = card.querySelector(".actions");
       var bodyEl = card.querySelector(".body");
       if (actions && !card.querySelector(".badge-closed")) {
@@ -521,8 +533,20 @@
       var badge = card.querySelector(".badge-closed");
       card.classList.toggle("is-closed", !open);
       if (dl) {
-        dl.setAttribute("aria-disabled", open ? "false" : "true");
-        dl.setAttribute("title", open ? "" : CLOSED_MSG);
+        var isA = dl.tagName === "A";
+        if (open && !isA) {
+          var a2 = document.createElement("a");
+          a2.className = "dl";
+          a2.setAttribute("href", URLS[key] || "");
+          a2.innerHTML = dl.innerHTML;
+          dl.parentNode.replaceChild(a2, dl);
+        } else if (!open && isA) {
+          if (!URLS[key]) URLS[key] = dl.getAttribute("href") || "";
+          var sp = document.createElement("span");
+          sp.className = "dl dl-off";
+          sp.innerHTML = dl.innerHTML;
+          dl.parentNode.replaceChild(sp, dl);
+        }
       }
       if (note && open) { note.hidden = true; note.textContent = ""; }
       if (badge) badge.hidden = open;
@@ -544,14 +568,18 @@
 
   /* ---------- download guard ---------- */
   cards.forEach(function(card){
-    var dl = card.querySelector(".dl");
-    if (!dl) return;
-    dl.addEventListener("click", function(ev){
-      if (isOpen(card.getAttribute("data-app"))) return;
-      ev.preventDefault();
-      var note = card.querySelector(".dl-note");
-      if (note) { note.textContent = CLOSED_MSG; note.hidden = false; }
-    });
+    var a = card.querySelector(".dl");
+    if (a && a.tagName === "A") URLS[card.getAttribute("data-app")] = a.getAttribute("href") || "";
+  });
+  document.addEventListener("click", function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest(".dl, .dl-off") : null;
+    if (!t) return;
+    var card = t.closest ? t.closest(".card") : null;
+    if (!card) return;
+    if (isOpen(card.getAttribute("data-app"))) return;
+    ev.preventDefault();
+    var note = card.querySelector(".dl-note");
+    if (note) { note.textContent = CLOSED_MSG; note.hidden = false; }
   });
 
   /* ---------- admin ---------- */
@@ -644,7 +672,7 @@
   if (searchInput) {
     searchInput.addEventListener("input", function(){
       var v = searchInput.value.trim();
-      if (v === ADMIN_CODE) { searchInput.value = ""; applyFilter(""); openAdmin(); return; }
+      if (v === ADMIN_CODE) { searchInput.value = ""; applyFilter(""); try { localStorage.setItem(ADMIN_KEY, "1"); } catch(e){} showAdminKey(); openAdmin(); return; }
       applyFilter(v);
     });
   }
@@ -662,6 +690,14 @@
     if (getToken()) say("الرمز اتحفظ على المتصفح ده بس، مش على الموقع.", "ok");
   });
   var closeBtn = document.getElementById("adminClose");
+  var adminKeyBtn = document.getElementById("adminKey");
+  function showAdminKey(){
+    try { if (adminKeyBtn && localStorage.getItem(ADMIN_KEY) === "1") adminKeyBtn.hidden = false; } catch(e){}
+  }
+  if (adminKeyBtn) {
+    showAdminKey();
+    adminKeyBtn.addEventListener("click", function(){ openAdmin(); });
+  }
   if (closeBtn) closeBtn.addEventListener("click", closeAdmin);
   if (admin) admin.addEventListener("click", function(ev){ if (ev.target === admin) closeAdmin(); });
   document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeAdmin(); });
