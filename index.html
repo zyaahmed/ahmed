@@ -272,7 +272,7 @@
  }
 
  /* closed app */
- .card.is-closed{opacity:.62;filter:saturate(.45)}
+ .card.is-closed{opacity:.62;filter:saturate(.45);cursor:pointer}
  .card.is-closed .icon-img{opacity:.85}
  .badge-closed{
  display:inline-flex;align-items:center;gap:6px;
@@ -473,6 +473,7 @@
   var ADMIN_CODE="729512";
   var ADMIN_KEY="ahmedAdminOk";
   var URLS = {};
+  var CTRL = {};
 
   var state = {};
   APPS.forEach(function(a){ state[a.key] = true; });
@@ -516,7 +517,7 @@
     cards.forEach(function(card){
       var key = card.getAttribute("data-app");
       var open = isOpen(key);
-      var dl = card.querySelector(".dl, .dl-off");
+      var dl = card.querySelector(".dl");
       var actions = card.querySelector(".actions");
       var bodyEl = card.querySelector(".body");
       if (actions && !card.querySelector(".badge-closed")) {
@@ -532,20 +533,15 @@
       var note = card.querySelector(".dl-note");
       var badge = card.querySelector(".badge-closed");
       card.classList.toggle("is-closed", !open);
-      if (dl) {
-        var isA = dl.tagName === "A";
-        if (open && !isA) {
-          var a2 = document.createElement("a");
-          a2.className = "dl";
-          a2.setAttribute("href", URLS[key] || "");
-          a2.innerHTML = dl.innerHTML;
-          dl.parentNode.replaceChild(a2, dl);
-        } else if (!open && isA) {
-          if (!URLS[key]) URLS[key] = dl.getAttribute("href") || "";
-          var sp = document.createElement("span");
-          sp.className = "dl dl-off";
-          sp.innerHTML = dl.innerHTML;
-          dl.parentNode.replaceChild(sp, dl);
+      if (dl && !open) {
+        dl.parentNode.removeChild(dl);
+      } else if (!dl && open && actions && CTRL[key]) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = CTRL[key];
+        var el = tmp.firstElementChild;
+        if (el) {
+          var ver = actions.querySelector(".ver");
+          if (ver) actions.insertBefore(el, ver); else actions.appendChild(el);
         }
       }
       if (note && open) { note.hidden = true; note.textContent = ""; }
@@ -569,12 +565,14 @@
   /* ---------- download guard ---------- */
   cards.forEach(function(card){
     var a = card.querySelector(".dl");
-    if (a && a.tagName === "A") URLS[card.getAttribute("data-app")] = a.getAttribute("href") || "";
+    var k = card.getAttribute("data-app");
+    if (a && a.tagName === "A") {
+      URLS[k] = a.getAttribute("href") || "";
+      CTRL[k] = a.outerHTML;
+    }
   });
   document.addEventListener("click", function(ev){
-    var t = ev.target && ev.target.closest ? ev.target.closest(".dl, .dl-off") : null;
-    if (!t) return;
-    var card = t.closest ? t.closest(".card") : null;
+    var card = ev.target && ev.target.closest ? ev.target.closest(".card") : null;
     if (!card) return;
     if (isOpen(card.getAttribute("data-app"))) return;
     ev.preventDefault();
