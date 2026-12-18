@@ -463,7 +463,6 @@
   var ADMIN_CODE="729512";
 
   var state = {};
-  var pendingApp = null, pendingOpen = null;
   APPS.forEach(function(a){ state[a.key] = true; });
 
   var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-app]"));
@@ -595,12 +594,10 @@
     if (!getToken()) { say("محتاج رمز GitHub الأول عشان تقدر تفتح أو تقفل التطبيقات.", "warn"); return; }
     var next = !isOpen(key);
     var prev = isOpen(key);
-    pendingApp = key;
-    pendingOpen = next;
     state[key] = next;
     applyState();
     say("جاري الحفظ…");
-    saveState().then(function(){
+    saveState(key, next).then(function(){
       say("اتحفظ ✓ التغيير هيظهر لكل الزوار بعد دقيقة تقريبًا.", "ok");
     }).catch(function(err){
       state[key] = prev;
@@ -608,9 +605,8 @@
       say("مش قادر أحفظ: " + (err && err.message ? err.message : "حاول تاني"), "warn");
     });
   }
-  function saveState(){
-    var token = getToken();
-    var body = {code: ADMIN_CODE, app: pendingApp, open: pendingOpen};
+  function saveState(app, open){
+    var body = {code: ADMIN_CODE, app: app, open: open};
     return fetch(WORKER + "/set", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
