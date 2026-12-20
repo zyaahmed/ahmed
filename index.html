@@ -524,8 +524,8 @@
     <div class="hero-role">ببني تطبيقات أندرويد صغيرة، كل واحد بيحل حاجة في يومك</div>
     <p class="subtitle">تطبيقات عربية خفيفة، أغلبها بيشتغل من غير نت، وبطّلتها تتحسن مع كل تحديث.</p>
     <div class="hero-stats">
-      <div class="hero-stat"><span class="hero-stat-num">٤</span><span class="hero-stat-label">تطبيقات منشورة</span></div>
-      <div class="hero-stat"><span class="hero-stat-num">١٠٠٪</span><span class="hero-stat-label">مجانًا للتحميل</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">تطبيقات منشورة</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">100%</span><span class="hero-stat-label">مجانًا للتحميل</span></div>
       <div class="hero-stat"><span class="hero-stat-num">عربي</span><span class="hero-stat-label">واجهة كاملة</span></div>
     </div>
     <div class="cta-buttons">
@@ -568,7 +568,7 @@
 </section>
 
 <section class="section" id="apps">
-  <h2 class="section-title apps-head">التطبيقات <span class="count apps-count">٤</span></h2>
+  <h2 class="section-title apps-head">التطبيقات <span class="count apps-count">4</span></h2>
 
   <div class="search-wrap">
     <div class="search">
@@ -752,10 +752,7 @@
       if (hit) shown++;
     });
     if (emptyNote) emptyNote.hidden = shown !== 0 || !nq;
-    if (countEl) countEl.textContent = nq ? toArabic(shown) : toArabic(cards.length);
-  }
-  function toArabic(n){
-    return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
+    if (countEl) countEl.textContent = nq ? String(shown) : String(cards.length);
   }
 
   /* ---------- state ---------- */
