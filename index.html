@@ -6,6 +6,19 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#10002B">
 <meta name="description" content="تطبيقات أحمد علي: مقلوب، مباريّاتي، معرفة استهلاك النت، مسلم — تطبيقات أندرويد عربية خفيفة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="تطبيقات أحمد علي">
+<meta property="og:title" content="تطبيقات أحمد علي">
+<meta property="og:description" content="تطبيقات أندرويد عربية خفيفة: مقلوب، مباريّاتي، معرفة استهلاك النت، مسلم.">
+<meta property="og:url" content="https://zyaahmed.github.io/ahmed/">
+<meta property="og:image" content="https://zyaahmed.github.io/ahmed/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مبارياتي — تفاصيل ماتش بالأهداف والأسيست">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تطبيقات أحمد علي">
+<meta name="twitter:description" content="تطبيقات أندرويد عربية خفيفة: مقلوب، مباريّاتي، معرفة استهلاك النت، مسلم.">
+<meta name="twitter:image" content="https://zyaahmed.github.io/ahmed/og-cover.jpg">
 <title>تطبيقات أحمد علي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,7 +275,7 @@
     padding:26px 10px;border:1px dashed var(--line);border-radius:18px;
   }
 
-  .apps-grid{display:grid;grid-template-columns:1fr;gap:1.6rem}
+  .apps-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:start}
   @media (min-width:820px){.apps-grid{grid-template-columns:1fr 1fr}}
   .card{
     position:relative;overflow:hidden;border-radius:22px;padding:1.7rem;
@@ -284,6 +297,9 @@
   }
   .card:hover{transform:translateY(-8px);border-color:rgba(199,125,255,.5);box-shadow:0 20px 50px rgba(123,44,191,.32)}
   .card:hover::after{opacity:.24}
+  .media{margin:0 0 1.1rem;border-radius:15px;overflow:hidden;border:1px solid rgba(199,125,255,.22);background:#150033;position:relative;z-index:1}
+  .media img{display:block;width:100%;height:auto;aspect-ratio:1200/420;object-fit:cover}
+  .card.is-closed .media img{filter:grayscale(.4)}
   .card-top{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem;position:relative;z-index:1}
   .icon{
     flex:0 0 auto;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:#fff;
@@ -580,16 +596,17 @@
     </article>
 
     <article class="card" data-app="mabariyati" style="--a:#00c48c;--b:#7ce2a5">
+      <div class="media"><img src="mabariyati-preview.webp" alt="لقطة من تطبيق مباريّاتي: نتيجة الماتش والأهداف وصانع الأسيست" width="1200" height="420" loading="lazy" decoding="async"></div>
       <div class="card-top">
-        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6 15.4 10l-1.3 4h-4.2L8.6 10z"/><path d="M12 3v4.6"/><path d="M4.3 9.4 8.6 10"/><path d="M19.7 9.4 15.4 10"/><path d="M6.8 19.3 9.9 14"/><path d="M17.2 19.3 14.1 14"/></svg></div>
+        <div class="icon icon-img" aria-hidden="true"><img src="mabariyati-icon.png" alt="" width="192" height="192" loading="lazy"></div>
         <h3>مباريّاتي</h3>
       </div>
       <div class="body">
         <p>مواعيد مباريات فرقه وتفاصيل كل ماتش</p>
         <ul class="badges"><li>نظام أندرويد</li><li>أونلاين</li></ul>
         <div class="actions">
-          <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Mabariyati-2.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
-          <span class="ver">الإصدار 2.0</span>
+          <a class="dl" href="https://github.com/zyaahmed/ahmed/releases/latest/download/Mabariyati-2.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>تحميل APK</a>
+          <span class="ver">الإصدار 2.1</span>
         </div>
       </div>
     </article>
