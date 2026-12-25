@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10002B">
+<meta name="description" content="داونلود — اشترك في قناة التيك توك ونزّل الملف.">
+<meta name="robots" content="noindex">
+<title>داونلود — أحمد علي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;
+    color:#EDE9FE;
+    background:
+      radial-gradient(900px 600px at 85% -10%,rgba(60,9,108,.95),transparent 60%),
+      radial-gradient(700px 500px at 5% 110%,rgba(0,196,140,.16),transparent 60%),
+      #10002B;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;
+  }
+  .grid-bg{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(199,125,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(199,125,255,.06) 1px,transparent 1px);
+    background-size:54px 54px;
+    mask-image:radial-gradient(70% 60% at 50% 20%,#000 40%,transparent 100%);
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 20%,#000 40%,transparent 100%);
+  }
+  header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem clamp(1rem,4vw,2.5rem)}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.15rem;color:#F5F3FF;text-decoration:none}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#C77DFF,#7CE2A5);box-shadow:0 0 16px rgba(199,125,255,.8)}
+  .tag{font-size:.78rem;font-weight:700;color:#C9F5DC;background:rgba(124,226,165,.12);border:1px solid rgba(124,226,165,.35);padding:.3rem .8rem;border-radius:999px}
+  main{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:1rem clamp(1rem,4vw,2.5rem) 3rem}
+  .card{
+    width:min(560px,100%);
+    background:linear-gradient(180deg,rgba(35,10,66,.92),rgba(21,0,51,.94));
+    border:1px solid rgba(199,125,255,.28);
+    border-radius:22px;
+    padding:clamp(1.4rem,4vw,2.2rem);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;
+    text-align:center;
+  }
+  .tt-ring{
+    width:96px;height:96px;margin:0 auto 1.1rem;border-radius:26px;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,#25F4EE,#FE2C55);
+    box-shadow:0 18px 40px -16px rgba(254,44,85,.75);
+  }
+  .tt-ring svg{width:52px;height:52px;fill:#fff}
+  h1{font-family:'Cairo',sans-serif;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;margin:0 0 .6rem;color:#fff;line-height:1.5}
+  .hint{margin:0 auto 1.3rem;color:#C9C3E4;font-size:.98rem;line-height:1.8;max-width:42ch}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    width:100%;padding:1rem 1.2rem;border-radius:16px;border:0;cursor:pointer;
+    font-family:'Cairo',sans-serif;font-weight:900;font-size:1.02rem;color:#fff;text-decoration:none;
+    background:linear-gradient(135deg,#FE2C55,#C77DFF);
+    box-shadow:0 18px 40px -18px rgba(254,44,85,.85);
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .cta:active{transform:translateY(0)}
+  .cta svg{width:20px;height:20px;fill:#fff}
+  .timer{
+    margin-top:1.1rem;display:flex;align-items:center;justify-content:center;gap:.6rem;
+    color:#E0AAFF;font-weight:700;font-size:.95rem;
+  }
+  .timer b{
+    font-variant-numeric:tabular-nums;letter-spacing:.06em;
+    background:rgba(199,125,255,.14);border:1px solid rgba(199,125,255,.38);
+    padding:.28rem .7rem;border-radius:10px;color:#fff;font-size:1rem;
+  }
+  .status{margin-top:1.1rem;font-weight:800;font-size:.98rem;min-height:1.6em}
+  .status.ok{color:#7CE2A5}
+  .status.warn{color:#FFB4A2}
+  .status.idle{color:#9C93B8}
+  .ok-badge{display:inline-flex;align-items:center;gap:.45rem}
+  .ok-badge svg{width:18px;height:18px;fill:#7CE2A5}
+  .download-panel{margin-top:1.4rem;padding-top:1.4rem;border-top:1px dashed rgba(199,125,255,.28);display:none}
+  .download-panel.show{display:block;animation:pop .35s ease both}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .file-line{display:flex;align-items:center;justify-content:center;gap:.5rem;color:#C9C3E4;font-size:.9rem;margin-bottom:1rem}
+  .dl-btn{background:linear-gradient(135deg,#00C48C,#7CE2A5);color:#06281C;box-shadow:0 18px 40px -18px rgba(0,196,140,.85)}
+  .dl-btn svg{fill:#06281C}
+  footer{position:relative;z-index:2;text-align:center;color:#7B7397;font-size:.82rem;padding:0 1rem 1.6rem}
+  footer a{color:#C77DFF;text-decoration:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="index.html"><span class="dot"></span>أحمد علي</a>
+  <span class="tag">داونلود</span>
+</header>
+
+<main>
+  <section class="card" id="gate">
+    <div class="tt-ring" aria-hidden="true">
+      <svg viewBox="0 0 48 48" role="img" aria-label="تيك توك"><path d="M33.6 4h-6.2v26.4a5.6 5.6 0 1 1-5.6-5.6c.4 0 .9 0 1.3.1v-6.3a12 12 0 1 0 10.5 11.9V17.7a13 13 0 0 0 7.6 2.4v-6.2a7 7 0 0 1-7.6-7.1V4z"/></svg>
+    </div>
+
+    <h1>اشترك في قناة التيك توك حتى تتمكن من تحميل الملف</h1>
+    <p class="hint">دوس على الزرار، اشترك في القناة، وارجع للصفحة دي. بعد 15 ثانية من فتح الصفحة هيظهرلك التحميل.</p>
+
+    <a class="cta" id="ttBtn" href="https://www.tiktok.com/@g33_w" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33.6 4h-6.2v26.4a5.6 5.6 0 1 1-5.6-5.6c.4 0 .9 0 1.3.1v-6.3a12 12 0 1 0 10.5 11.9V17.7a13 13 0 0 0 7.6 2.4v-6.2a7 7 0 0 1-7.6-7.1V4z"/></svg>
+      اشترك في قناة التيك توك
+    </a>
+
+    <div class="timer">
+      <span>الوقت المتبقي</span>
+      <b id="clock">05:00</b>
+    </div>
+
+    <div class="status idle" id="status">استنى ثانية…</div>
+
+    <div class="download-panel" id="panel">
+      <div class="file-line"><span>الملف جاهز للتحميل</span></div>
+      <a class="cta dl-btn" id="dlBtn" href="https://drive.google.com/file/d/1okdsRhAdwneLIF27L1COwQYWohLOtYww/view?usp=drivesdk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.9-3.9 1.4 1.4L12 17 6.7 11.7l1.4-1.4 3.9 3.9V3zM5 19h14v2H5z"/></svg>
+        تحميل الملف
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>إعداد <a href="index.html">أحمد علي</a></span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var WAIT_SECONDS = 300;   // 5 دقايق
+  var APPROVE_AFTER = 15;   // بعد 15 ثانية
+
+  var clockEl = document.getElementById("clock");
+  var statusEl = document.getElementById("status");
+  var panelEl = document.getElementById("panel");
+  var ttBtn = document.getElementById("ttBtn");
+
+  var clicked = false;      // اتفتحت قناة التيك توك في الزيارة دي
+  var approved = false;
+  var elapsed = 0;
+  var left = WAIT_SECONDS;
+
+  function two(n){ return (n < 10 ? "0" : "") + n; }
+  function renderClock(){
+    clockEl.textContent = two(Math.floor(left / 60)) + ":" + two(left % 60);
+  }
+  function setStatus(text, kind){
+    statusEl.textContent = text;
+    statusEl.className = "status " + (kind || "idle");
+  }
+  function approve(){
+    if (approved) return;
+    approved = true;
+    setStatus("تمت الموافقة", "ok");
+    statusEl.innerHTML = '<span class="ok-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 7.9-7.9L19 7.3z"/></svg>تمت الموافقة</span>';
+    panelEl.classList.add("show");
+  }
+  function notYet(){
+    setStatus("برجاء اشترك في القناة", "warn");
+  }
+
+  ttBtn.addEventListener("click", function(){
+    clicked = true;
+    if (elapsed >= APPROVE_AFTER) approve();
+  });
+
+  renderClock();
+  var tick = setInterval(function(){
+    elapsed++;
+    left--;
+    if (left < 0) left = WAIT_SECONDS;   // العدّاد بيتجدّد من الأول
+    renderClock();
+
+    if (!approved && elapsed >= APPROVE_AFTER) {
+      if (clicked) approve(); else notYet();
+    }
+    // لو الزائر رجع من غير ما يشترك (لسه مفتحش القناة) نفضل نطلب الاشتراك
+    if (!approved && clicked === false && elapsed > APPROVE_AFTER && elapsed % 20 === 0) {
+      notYet();
+    }
+  }, 1000);
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible" && !approved && elapsed >= APPROVE_AFTER) {
+      if (clicked) approve(); else notYet();
+    }
+  });
+
+  window.addEventListener("pagehide", function(){ clearInterval(tick); });
+})();
+</script>
+</body>
+</html>
