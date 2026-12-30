@@ -516,7 +516,7 @@
     <div class="hero-role">ببني تطبيقات أندرويد صغيرة، كل واحد بيحل حاجة في يومك</div>
     <p class="subtitle">تطبيقات عربية خفيفة، أغلبها بيشتغل من غير نت، وبطّلتها تتحسن مع كل تحديث.</p>
     <div class="hero-stats">
-      <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">تطبيقات منشورة</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="publishedCount">9</span><span class="hero-stat-label">تطبيقات منشورة</span></div>
       <div class="hero-stat"><span class="hero-stat-num">100%</span><span class="hero-stat-label">مجانًا للتحميل</span></div>
       <div class="hero-stat"><span class="hero-stat-num">عربي</span><span class="hero-stat-label">واجهة كاملة</span></div>
     </div>
@@ -560,7 +560,7 @@
 </section>
 
 <section class="section" id="apps">
-  <h2 class="section-title apps-head">التطبيقات <span class="count apps-count">6</span></h2>
+  <h2 class="section-title apps-head">التطبيقات <span class="count apps-count">9</span></h2>
 
   <div class="search-wrap">
     <div class="search">
@@ -799,6 +799,11 @@
   var searchInput = document.getElementById("appSearch");
   var emptyNote = document.getElementById("emptyNote");
   var countEl = document.querySelector(".apps-head .count");
+  var pubEl = document.getElementById("publishedCount");
+
+  /* عدد التطبيقات المنشورة = عدد الكروت الفعلي على الصفحة */
+  if (pubEl) pubEl.textContent = String(cards.length);
+  if (countEl) countEl.textContent = String(cards.length);
 
   function isOpen(key){ return state[key] !== false; }
 
