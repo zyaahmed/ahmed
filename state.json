@@ -8,6 +8,7 @@
     "mosaly": true,
     "pdfcut": true,
     "mymusic": true,
-    "emojicipher": true
+    "emojicipher": true,
+    "hiddenplayer": true
   }
 }
